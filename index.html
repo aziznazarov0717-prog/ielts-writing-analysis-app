@@ -136,7 +136,8 @@ const TIPS = {"articles": ["Before a singular countable noun use a/an or the. Us
 const TYPES = {"articles": "Articles (a / an / the)", "sv_agreement": "Subject–verb agreement", "verb_tense": "Verb tenses and forms", "plurals": "Singular / plural nouns", "prepositions": "Prepositions", "word_form": "Word forms", "word_choice": "Word choice and collocations", "spelling": "Spelling", "punctuation": "Punctuation", "sentence_structure": "Sentence structure", "linking": "Linking words", "task_content": "Task content (overview, data, ideas)", "other": "Other"};
 const L = {
   uz:{fb:"Fikr-mulohaza",pr:"Natijalar",mi:"Xatolar",band:"Sizning balingiz",first:"Avval shuni tuzating",top:"Eng muhim 3 ta tuzatish",good:"Yaxshi tomonlaringiz",mist:"Xatolaringiz va to'g'ri varianti",words:"Mavzu bo'yicha so'zlar",para:"Yaxshilangan paragraf",trend:"Ballaringiz o'zgarishi",hist:"Barcha tekshiruvlar",target:"Maqsad balingiz",often:"Ko'p takrorlanadigan xatolar",practice:"Mashq: gapni tuzating",show:"Javobni ko'rsatish",again:"Yana",got:"Tushundim",older:"Eski tekshiruv: sabablar faqat ingliz tilida.",toGo:"maqsadgacha",reached:"Maqsadga yetdingiz!",tapTip:"Maslahat uchun bosing",more:"Ko'proq ko'rish",all:"Hammasi",oneCheck:"Yana bir insho tekshirsangiz, o'sish chizig'ingiz shu yerda chiqadi.",tapWhy:"Sababini ko'rish uchun bosing",verdict:"Umumiy xulosa",fixed:"Oldingi maslahatlar bilan nima qildingiz",plan:"Bu javobni qanday yozish kerak",note:"Rivojlanishingiz haqida",cardHow:"Xatoni toping va xayolan tuzating, so'ng «Javobni ko'rsatish»ni bosing."},
-  ru:{fb:"Разбор",pr:"Прогресс",mi:"Ошибки",band:"Ваш балл",first:"Исправьте в первую очередь",top:"3 главных исправления",good:"Что получилось хорошо",mist:"Ваши ошибки и правильный вариант",words:"Слова по теме",para:"Улучшенный абзац",trend:"Как меняются ваши баллы",hist:"Все проверки",target:"Целевой балл",often:"Частые ошибки",practice:"Практика: исправьте предложение",show:"Показать ответ",again:"Ещё раз",got:"Понятно",older:"Старая проверка: пояснения только на английском.",toGo:"до цели",reached:"Цель достигнута!",tapTip:"Нажмите, чтобы увидеть совет",more:"Показать больше",all:"Все",oneCheck:"Проверьте ещё одно эссе — и здесь появится линия вашего прогресса.",tapWhy:"Нажмите, чтобы увидеть причину",verdict:"Общий вывод",fixed:"Что вы сделали с прошлыми советами",plan:"Как написать этот ответ",note:"О вашем прогрессе",cardHow:"Найдите ошибку и исправьте её мысленно, затем нажмите «Показать ответ»."}
+  ru:{fb:"Разбор",pr:"Прогресс",mi:"Ошибки",band:"Ваш балл",first:"Исправьте в первую очередь",top:"3 главных исправления",good:"Что получилось хорошо",mist:"Ваши ошибки и правильный вариант",words:"Слова по теме",para:"Улучшенный абзац",trend:"Как меняются ваши баллы",hist:"Все проверки",target:"Целевой балл",often:"Частые ошибки",practice:"Практика: исправьте предложение",show:"Показать ответ",again:"Ещё раз",got:"Понятно",older:"Старая проверка: пояснения только на английском.",toGo:"до цели",reached:"Цель достигнута!",tapTip:"Нажмите, чтобы увидеть совет",more:"Показать больше",all:"Все",oneCheck:"Проверьте ещё одно эссе — и здесь появится линия вашего прогресса.",tapWhy:"Нажмите, чтобы увидеть причину",verdict:"Общий вывод",fixed:"Что вы сделали с прошлыми советами",plan:"Как написать этот ответ",note:"О вашем прогрессе",cardHow:"Найдите ошибку и исправьте её мысленно, затем нажмите «Показать ответ»."},
+  en:{fb:"Feedback",pr:"Progress",mi:"Mistakes",band:"",first:"",top:"",good:"",mist:"",words:"",para:"",trend:"",hist:"",target:"",often:"",practice:"",show:"",again:"Again",got:"Got it",older:"Older check: reasons in English only.",toGo:"to go",reached:"Target reached!",tapTip:"Tap to see a tip",more:"Show more",all:"All",oneCheck:"Check one more essay and your progress line appears here.",tapWhy:"Tap a score to see why",verdict:"",fixed:"",plan:"",note:"",cardHow:""}
 };
 const START_OPEN = false;  // false = every Feedback section starts closed
 const CRIT = [["TA","Task Achievement / Response"],["CC","Coherence & Cohesion"],["LR","Lexical Resource"],["GRA","Grammar"]];
@@ -166,7 +167,7 @@ const typeName = t => TYPES[t] || t;
 const chev = () => h("span",{class:"chev","aria-hidden":"true"},"▼");
 const drop = (en, l2, cnt, open, ...body) => h("details",{class:"card drop", open: open ? "" : null},
   h("summary",{}, title(en, l2), cnt ? h("span",{class:"cnt"}, cnt) : null, chev()), h("div",{class:"body"}, ...body));
-const tipFor = t => { const x = TIPS[t] || TIPS.other || ["","",""]; return [x[0], lang==="ru" ? x[2] : x[1]]; };
+const tipFor = t => { const x = TIPS[t] || TIPS.other || ["","",""]; return [x[0], lang==="ru" ? x[2] : lang==="en" ? "" : x[1]]; };
 
 async function decode(s){
   s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "=";
@@ -197,7 +198,7 @@ function header(){
   if (prev){ const d = shown.o - prev[3]; const c = d > 0 ? "good" : d < 0 ? "low" : "mid";
     delta = h("span",{class:"delta",style:`background:var(--${c}-bg);color:var(--${c})`}, (d>0?"▲ +":d<0?"▼ ":"= ")+ (d===0?"same as last time":fmt(Math.abs(d))+" vs last check")); }
   return h("div",{class:"top"}, h("div",{class:"brandrow"}, ICON ? h("img",{src:ICON,alt:""}) : null, "IELTS Writing Analysis"), ring(shown.o),
-    h("div",{}, h("h1",{}, `Task ${shown.t} · Overall band`), h("div",{class:"sub"}, fmtDate(shown.dt) + (shown.wc ? ` · ${shown.wc} words` + (shown.wc < (shown.t === 1 ? 150 : 250) ? " ⚠️" : "") : "") + " · "+l.band), delta));
+    h("div",{}, h("h1",{}, `Task ${shown.t} · Overall band`), h("div",{class:"sub"}, fmtDate(shown.dt) + (shown.wc ? ` · ${shown.wc} words` + (shown.wc < (shown.t === 1 ? 150 : 250) ? " ⚠️" : "") : "") + (l.band ? " · "+l.band : "")), delta));
 }
 
 function tabs(){
@@ -310,7 +311,7 @@ function mistakes(){
         h("div",{class:"q"}, c[1]), h("div",{class:"a"}, h("span",{class:"now"}, "✓ " + c[2]),
           c[3] ? h("div",{class:"why"}, c[3]) : null, c[4] ? h("div",{class:"l2"}, c[4]) : null));
       counter.textContent = `${(i % k.length)+1} / ${k.length}` + (ok ? ` · ✓ ${ok}` : ""); };
-    const reveal = h("button",{class:"btn pri",onclick:()=>{ card.classList.add("open"); reveal.hidden = true; nav.hidden = false; }}, "👀 Show answer · " + l.show);
+    const reveal = h("button",{class:"btn pri",onclick:()=>{ card.classList.add("open"); reveal.hidden = true; nav.hidden = false; }}, "👀 Show answer" + (l.show ? " · " + l.show : ""));
     const nav = h("div",{class:"row",hidden:true}, h("button",{class:"btn",onclick:()=>{ i++; next(); }}, "↻ "+l.again), h("button",{class:"btn pri",onclick:()=>{ ok++; i++; next(); }}, "✓ "+l.got));
     const next = () => { reveal.hidden = false; nav.hidden = true; draw(); };
     out.push(h("div",{class:"card"}, title("Practice: fix the sentence", l.practice),
@@ -362,7 +363,7 @@ function saveTarget(){ const v = String(D.target);
     app.replaceChildren(h("div",{class:"card empty"}, "Open this page from the 📈 button in the IELTS Writing Analysis bot."));
     return;
   }
-  lang = D.l === "ru" ? "ru" : "uz"; l = L[lang];
+  lang = ["ru","en"].includes(D.l) ? D.l : "uz"; l = L[lang];
   D.gen = (D.h.length ? D.h[D.h.length-1][2] : "");
   D.target = await loadTarget();
   render();
