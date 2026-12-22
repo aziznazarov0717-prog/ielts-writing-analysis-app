@@ -1,0 +1,279 @@
+{
+ "v": 1,
+ "b": "IELTSWritinganalysisbot",
+ "l": "en",
+ "h": [
+  [
+   41,
+   1,
+   "2026-11-02",
+   5.5,
+   5,
+   6,
+   5,
+   6
+  ],
+  [
+   45,
+   2,
+   "2026-11-10",
+   5.5,
+   6,
+   5,
+   6,
+   5
+  ],
+  [
+   50,
+   2,
+   "2026-11-20",
+   6.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   54,
+   2,
+   "2026-12-01",
+   6.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   58,
+   2,
+   "2026-12-15",
+   6.5,
+   6,
+   7,
+   6,
+   6
+  ]
+ ],
+ "m": [
+  [
+   "articles",
+   9
+  ],
+  [
+   "word_choice",
+   7
+  ],
+  [
+   "sentence_structure",
+   5
+  ],
+  [
+   "prepositions",
+   4
+  ],
+  [
+   "sv_agreement",
+   3
+  ]
+ ],
+ "f": {
+  "id": 58,
+  "t": 2,
+  "o": 6.5,
+  "dt": "2026-12-15",
+  "wc": 287,
+  "c": [
+   [
+    6,
+    "Clear opinion, but the second idea needs an example",
+    "",
+    "You answer the question and give a clear opinion in the introduction and conclusion. However, your second main idea is only stated, not explained or supported, so the position is not fully developed. This keeps Task Response at Band 6.",
+    ""
+   ],
+   [
+    7,
+    "Logical paragraphs and varied linking words",
+    "",
+    "Each paragraph has one clear central idea and the ideas progress logically. You use a range of linking words naturally, with only occasional overuse of 'Moreover'.",
+    ""
+   ],
+   [
+    6,
+    "Good topic words, a few wrong collocations",
+    "",
+    "You use relevant topic vocabulary (public transport, congestion), but some collocations are wrong ('do a decision') and a few words are repeated.",
+    ""
+   ],
+   [
+    6,
+    "Mix of complex sentences, some article errors",
+    "",
+    "You use a mix of simple and complex sentences, but errors with articles and subject-verb agreement appear in several sentences, though they rarely stop understanding.",
+    ""
+   ]
+  ],
+  "mf": [
+   "Support each main idea with one specific example.",
+   ""
+  ],
+  "sm": [
+   "A well-organised essay with a clear position. To reach Band 7, develop every main idea with an explanation and an example, and fix article errors.",
+   ""
+  ],
+  "pn": [
+   "Your articles are better than last time, but subject-verb agreement mistakes appeared again.",
+   ""
+  ],
+  "rv": {
+   "p": 54,
+   "c": [
+    [
+     "fixed",
+     "You added a clear overview of your opinion.",
+     ""
+    ],
+    [
+     "partly",
+     "Examples: one idea now has an example, the other still does not.",
+     ""
+    ],
+    [
+     "not_fixed",
+     "'The government' still appears without 'the'.",
+     ""
+    ]
+   ],
+   "n": [
+    [
+     "A new comma splice in paragraph 3.",
+     ""
+    ]
+   ],
+   "sn": [
+    "Task Response stays at 6 because one main idea is still unsupported.",
+    ""
+   ],
+   "ns": [
+    "Add a short example to your second body paragraph.",
+    ""
+   ]
+  },
+  "pl": [
+   [
+    "Introduction",
+    "Paraphrase the question and give your opinion clearly.",
+    "",
+    "Some people argue that governments should spend more on public transport, and I completely agree."
+   ],
+   [
+    "Body 1",
+    "First reason with explanation and an example.",
+    "",
+    "Firstly, better public transport reduces traffic congestion in large cities."
+   ],
+   [
+    "Body 2",
+    "Second reason with explanation and an example.",
+    "",
+    "Secondly, it helps lower-income families to reach jobs and schools."
+   ],
+   [
+    "Conclusion",
+    "Repeat your opinion and the two main reasons.",
+    "",
+    "In conclusion, investing in public transport benefits both the environment and society."
+   ]
+  ],
+  "tf": [
+   [
+    "Add an example after each main idea: 'For instance, in Uzbekistan…'",
+    ""
+   ],
+   [
+    "Use 'the' before things already known: 'the government'.",
+    ""
+   ],
+   [
+    "Fix collocations: 'make a decision', not 'do a decision'.",
+    ""
+   ]
+  ],
+  "s": [
+   [
+    "Clear position in the introduction and conclusion.",
+    ""
+   ],
+   [
+    "Good paragraph structure.",
+    ""
+   ]
+  ],
+  "e": [
+   [
+    "articles",
+    "Government should invest in public transport",
+    "The government should invest in public transport",
+    "'Government' here means one known government.",
+    ""
+   ],
+   [
+    "word_choice",
+    "do a decision",
+    "make a decision",
+    "'Decision' goes with 'make'.",
+    ""
+   ],
+   [
+    "sv_agreement",
+    "This problem affect many people",
+    "This problem affects many people",
+    "Singular subject → verb + s.",
+    ""
+   ]
+  ],
+  "w": [
+   [
+    "reduce traffic congestion",
+    "",
+    "Building more metro lines can reduce traffic congestion."
+   ],
+   [
+    "public funding",
+    "",
+    "Public funding for transport should increase."
+   ]
+  ],
+  "p": [
+   "Body paragraph 2",
+   "",
+   "Another reason is that public transport reduces pollution. For instance, Tashkent's new metro lines have cut car journeys in the city centre."
+  ]
+ },
+ "k": [
+  [
+   "articles",
+   "Government should invest in public transport",
+   "The government should invest in public transport",
+   "Use 'the' before a known, specific institution.",
+   ""
+  ],
+  [
+   "word_choice",
+   "Many people do a decision too quickly",
+   "Many people make a decision too quickly",
+   "'Decision' goes with 'make', not 'do'.",
+   ""
+  ]
+ ],
+ "o": {
+  "fo": false,
+  "p1": 2500,
+  "p2": 3500,
+  "f1": 5000,
+  "f2": 7000,
+  "r1": 0,
+  "r2": 0,
+  "off": 50,
+  "ffo": 50
+ }
+}
